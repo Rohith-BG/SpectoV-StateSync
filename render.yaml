@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: statesync-web
+    runtime: node
+    plan: free
+    buildCommand: >-
+      npm install --prefix backend --include=dev &&
+      npm run build --prefix backend &&
+      npm install --prefix frontend --include=dev &&
+      npm run build --prefix frontend
+    startCommand: npm start --prefix backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+
