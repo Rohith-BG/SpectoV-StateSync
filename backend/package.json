@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "node -e \"console.log('Backend ready')\"",
+    "build": "npm install --prefix ../frontend --include=dev && npm run build --prefix ../frontend",
     "start": "tsx src/index.ts",
     "test": "tsx --test test/app.test.ts"
   },
