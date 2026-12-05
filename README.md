@@ -2,6 +2,10 @@
 
 A personal notepad web application that saves and restores your live working session not only saved notes. Signing in from another browser profile, tab, or device reopens the exact note, unsaved draft, cursor or selection range, scroll offset, workflow stage, and pending rename draft.
 
+# Live Demo
+
+Link : https://statesync-web-q2xy.onrender.com
+
 ## Features
 
 - **Account-tied session continuity**: Restores the open note, cursor/selection position, scroll position, workflow stage (`drafting`, `reviewing`, `ready`), and unfinished rename drafts on login.
