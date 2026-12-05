@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
+    "build": "node -e \"console.log('Backend ready')\"",
     "start": "tsx src/index.ts",
     "test": "tsx --test test/app.test.ts"
   },
