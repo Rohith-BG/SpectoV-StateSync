@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import cors from "cors";
 import express, { type Express, type NextFunction, type Request, type Response } from "express";
 import { BcryptHasher, type PasswordHasher } from "./auth/passwordHasher.js";
@@ -46,6 +49,25 @@ export function createApp(deps: AppDependencies = {}): Express {
 
   app.use("/api/auth", createAuthRouter(authService));
   app.use("/api", createSessionRouter(sessionService, authenticate));
+
+  const currentDir = path.dirname(fileURLToPath(import.meta.url));
+  const candidateDistDirs = [
+    path.resolve(currentDir, "../../frontend/dist"),
+    path.resolve(process.cwd(), "frontend/dist"),
+    path.resolve(process.cwd(), "../frontend/dist"),
+  ];
+  const frontendDistDir = candidateDistDirs.find((dir) => fs.existsSync(path.join(dir, "index.html")));
+  if (frontendDistDir) {
+    const frontendIndexHtml = path.join(frontendDistDir, "index.html");
+    app.use(express.static(frontendDistDir));
+    app.get("*", (req, res, next) => {
+      if (req.path.startsWith("/api")) {
+        next();
+        return;
+      }
+      res.sendFile(frontendIndexHtml);
+    });
+  }
 
   app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
     if (error instanceof ConflictError) {
